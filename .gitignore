@@ -1,0 +1,11 @@
+# Local secrets — never commit real credentials
+includes/secrets.php
+
+# VS Code local file history (not part of the project)
+~/
+
+# Editor/OS cruft
+.vscode/
+.claude/
+Thumbs.db
+.DS_Store

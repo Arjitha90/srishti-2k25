@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no ,initial-scale=1.0">
+
+    <title>Event Intro - Biggest Event of the Year</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    
+    <!-- GSAP CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(227, 36, 43, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(49, 90, 255, 0.14) 0%, transparent 45%),
+                linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 50%, #000000 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Pre-credits section */
+        .pre-credits {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle at center, rgba(15, 15, 15, 0.95) 0%, rgba(0, 0, 0, 1) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 20;
+            opacity: 1;
+        }
+
+        .pre-credits-text {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(30px);
+            line-height: 1.4;
+        }
+
+        .presents-text {
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            font-weight: 400;
+            margin-top: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.1em;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        /* Intro Section */
+        .intro-section {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        /* Step-by-step animated elements */
+        .step-element {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .events-text {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 2px 2px 0 #e3242b, -2px -2px 0 #315aff;
+        }
+
+        .prestigious-text {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 400;
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            max-width: 800px;
+            line-height: 1.3;
+        }
+
+        .prize-text {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 600;
+            color: #f2b90c;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 0 0 25px rgba(242, 185, 12, 0.5);
+        }
+
+        .prize-number {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 1rem;
+        }
+
+        .event-logo {
+            width: max(15rem, 40vw, 40vh);
+            height: auto;
+            aspect-ratio: 1;
+            object-fit: contain;
+        }
+
+        .dive-btn {
+            background: linear-gradient(45deg, #e3242b, #f2b90c);
+            border: 1px solid rgba(242, 185, 12, 0.7);
+            box-shadow: 0 0 25px rgba(227, 36, 43, 0.5);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: absolute;
+            bottom: 5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .dive-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .dive-btn:hover:before {
+            left: 100%;
+        }
+
+        .dive-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .pre-credits-text {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+            }
+            
+            .presents-text {
+                font-size: clamp(1rem, 3vw, 1.5rem);
+            }
+            
+            .dive-btn {
+                padding: 1rem 2.5rem;
+                font-size: 1.1rem;
+            }
+
+            .event-logo {
+                width: clamp(12rem, 40vh, 20rem);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pre-credits Section -->
+    <section class="pre-credits" id="preCredits">
+        <div>
+            <div class="pre-credits-text" id="collegeText">PSG College of Technology & IEEE SC 12951</div>
+            <div class="presents-text" id="presentsText">Presents</div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro-section" id="introSection">
+        <!-- Step 1: 35+ Events -->
+        <div class="step-element" id="step1">
+            <div class="events-text">30+ Events</div>
+        </div>
+
+        <!-- Step 2: Most Prestigious Event -->
+        <div class="step-element" id="step2">
+            <div class="prestigious-text">Most Prestigious Event of the Year</div>
+        </div>
+
+        <!-- Step 3: Prize Pool with Count-up -->
+        <div class="step-element" id="step3">
+            <div class="prize-text">Prize Pool</div>
+            <div class="prize-number" id="prizeNumber">₹0</div>
+        </div>
+
+        <!-- Step 4: Event Logo -->
+        <div class="step-element" id="step4">
+            <img class="event-logo" src="assets/sristi.png" alt="SRISHTI 2K25 Logo">
+        </div>
+
+        <!-- Step 5: Dive In Button -->
+        <a class="dive-btn" id="diveBtn" href="home.php">Dive In</a>
+    </section>
+
+    <script>
+        document.body.style.overflow = 'hidden';
+    
+        function initPreCredits() {
+            const tl = gsap.timeline();
+    
+            tl.to('#collegeText', {
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                ease: "power3.out"
+            })
+            .to('#presentsText', {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                ease: "power3.out"
+            }, "-=0.5")
+            .to('#preCredits', {
+                opacity: 0,
+                duration: 1.5,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    document.getElementById('preCredits').style.display = 'none';
+                    gsap.delayedCall(0.5, initStepByStepAnimation);
+                }
+            });
+        }
+    
+        function animateCountUp(element, targetValue, duration) {
+            let startValue = 0;
+            let startTime = null;
+    
+            function updateCount(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
+                const easedProgress = progress < 0.5 
+                    ? 2 * progress * progress 
+                    : -1 + (4 - 2 * progress) * progress;
+                const currentValue = Math.floor(startValue + (targetValue * easedProgress));
+                element.textContent = `₹${currentValue.toLocaleString('en-IN')}+`;
+    
+                if (progress < 1) {
+                    requestAnimationFrame(updateCount);
+                } else {
+                    element.textContent = `₹${targetValue.toLocaleString('en-IN')}+`;
+                }
+            }
+    
+            requestAnimationFrame(updateCount);
+        }
+    
+        function cycleFonts(element, fonts, interval = 80) {
+            let currentIndex = 0;
+            const fontCycle = setInterval(() => {
+                element.style.fontFamily = fonts[currentIndex];
+                currentIndex = (currentIndex + 1) % fonts.length;
+            }, interval);
+            return fontCycle;
+        }
+    
+        function initStepByStepAnimation() {
+            const tl = gsap.timeline();
+    
+            const prestigiousFonts = ['Playfair Display', 'Cinzel', 'DM Serif Text', 'Yeseva One', 'Viaoda Libre', 'Righteous', 'Orbitron', 'Bangers', 'Cinzel' ,"Metal Mania" , 'Poppins', 'Oswald'];
+            const eventsFonts = prestigiousFonts;
+            tl.to('#step1', {
+                opacity: 1,
+                duration: 0.5,
+                ease: "power2.out",
+                onComplete: () => {
+                    const eventsElement = document.querySelector('.events-text');
+                    const fontCycle = cycleFonts(eventsElement, eventsFonts, 80);
+                    setTimeout(() => {
+                        clearInterval(fontCycle);
+                        eventsElement.style.fontFamily = "Cinzel";
+                    }, 1500);
+                }
+            })
+            .to({}, { duration: 2 })
+
+            .to('#step1', {
+                opacity: 0,
+                duration: 0.6,
+                ease: "power2.in"
+            })
+    
+            .to('#step2', {
+                opacity: 1,
+                duration: 0.5,
+                ease: "power2.out",
+                onComplete: () => {
+                    const prestigiousElement = document.querySelector('.prestigious-text');
+                    const fontCycle = cycleFonts(prestigiousElement, prestigiousFonts, 90);
+                    setTimeout(() => {
+                        clearInterval(fontCycle);
+                        prestigiousElement.style.fontFamily = 'Cinzel';
+                    }, 1500);
+                }
+            })
+            .to({}, { duration: 1.8 })
+            .to('#step2', {
+                opacity: 0,
+                duration: 1,
+                ease: "power2.in"
+            })
+    
+            .to('#step3', {
+                opacity: 1,
+                duration: 0.8,
+                ease: "power2.out",
+                onComplete: () => {
+                    const prizeElement = document.getElementById('prizeNumber');
+                    animateCountUp(prizeElement, 100000, 2);
+                }
+            })
+            .to({}, { duration: 3 })
+            .to('#step3', {
+                opacity: 0,
+                duration: 0.6,
+                ease: "power2.in"
+            })
+    
+            .to('#step4', {
+                opacity: 1,
+                duration: 0.8,
+                ease: "power2.in"
+            })
+    
+            .fromTo('#diveBtn', 
+                { opacity: 0, y: 70 }, 
+                { opacity: 1, y: 0, duration: 0.6, ease: "power4.in" }, 
+                
+            )
+            .call(() => {
+                document.body.style.overflow = 'auto';
+            });
+        }
+    
+        document.addEventListener('DOMContentLoaded', function() {
+            gsap.delayedCall(0.1, initPreCredits);
+           
+        });
+    </script>
+    
+</body>
+</html>

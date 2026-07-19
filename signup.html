@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Srishti 2K25 - Register Now</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #000;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    /* Particle Background */
+    .particles-bg {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100vh) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .signup-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 90vh;
+    }
+
+    .left-section {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .logo {
+      margin-bottom: 40px;
+    }
+
+    .logo img {
+      max-width: 320px;
+      height: auto;
+    }
+
+    .welcome-text {
+      margin-bottom: 30px;
+    }
+
+    .welcome-title {
+      font-size: 3.5em;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff6b35, #00bfff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .welcome-subtitle {
+      font-size: 1.3em;
+      color: #888;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .welcome-description {
+      font-size: 1.1em;
+      color: #aaa;
+      font-weight: 300;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .right-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .signup-card {
+      background: #111;
+      border-radius: 20px;
+      padding: 40px;
+      border: 1px solid #333;
+      width: 100%;
+      max-width: 500px;
+      animation: slideInUp 1s ease-out;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .signup-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .signup-title {
+      font-size: 2em;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .signup-subtitle {
+      font-size: 1em;
+      color: #888;
+      font-weight: 400;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9em;
+      color: #ff6b35;
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1em;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #ff6b35;
+      background: #222;
+    }
+
+    .form-input::placeholder {
+      color: #666;
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 1em;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: #ff6b35;
+      background: #222;
+    }
+
+    .form-select option {
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .checkbox-input {
+      margin-top: 2px;
+      accent-color: #ff6b35;
+    }
+
+    .checkbox-label {
+      font-size: 0.9em;
+      color: #ccc;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .checkbox-label a {
+      color: #00bfff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .checkbox-label a:hover {
+      text-decoration: underline;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #ff6b35, #00bfff);
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-size: 1.1em;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.9em;
+      color: #888;
+    }
+
+    .login-link a {
+      color: #00bfff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    .events-preview {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .events-preview-title {
+      font-size: 1.5em;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    .events-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .event-item {
+      background: #1a1a1a;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #2a2a2a;
+      font-size: 0.9em;
+      font-weight: 500;
+      color: #ccc;
+      transition: all 0.2s ease;
+    }
+
+    .event-item:hover {
+      border-color: #ff6b35;
+      color: #fff;
+    }
+
+    .event-item:nth-child(even) {
+      border-left: 3px solid #00bfff;
+    }
+
+    .event-item:nth-child(odd) {
+      border-left: 3px solid #ff6b35;
+    }
+
+    @media (max-width: 1024px) {
+      .signup-wrapper {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .left-section {
+        order: 2;
+      }
+
+      .right-section {
+        order: 1;
+      }
+
+      .welcome-title {
+        font-size: 2.5em;
+      }
+
+      .events-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px 15px;
+      }
+
+      .signup-card {
+        padding: 30px 25px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-title {
+        font-size: 2em;
+      }
+
+      .logo img {
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particle Background -->
+  <div class="particles-bg" id="particles-container"></div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="signup-wrapper">
+      <!-- Left Section -->
+      <div class="left-section">
+        <div class="logo">
+          <img src="/mnt/data/1df0620a-e803-46b2-bf3b-22a96e695b26.png" alt="Srishti 2K25 Logo">
+        </div>
+        
+        <div class="welcome-text">
+          <h1 class="welcome-title">Join Srishti 2K25</h1>
+          <p class="welcome-subtitle">The Ultimate Tech Festival</p>
+          <p class="welcome-description">
+            Experience cutting-edge technology, compete in exciting challenges, and connect with like-minded innovators at PSG College of Technology's premier tech fest.
+          </p>
+        </div>
+
+        <div class="events-preview">
+          <h3 class="events-preview-title">Featured Events</h3>
+          <div class="events-list">
+            <div class="event-item">Code Fiesta</div>
+            <div class="event-item">Design Hack</div>
+            <div class="event-item">Tech Quiz</div>
+            <div class="event-item">Paper Presentation</div>
+            <div class="event-item">Web Development</div>
+            <div class="event-item">AI Workshop</div>
+            <div class="event-item">Robotics Challenge</div>
+            <div class="event-item">Gaming Tournament</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+      <div class="right-section">
+        <div class="signup-card">
+          <div class="signup-header">
+            <h2 class="signup-title">Create Account</h2>
+            <p class="signup-subtitle">Start your tech journey today</p>
+          </div>
+
+          <form id="signupForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="firstName">First Name</label>
+                <input type="text" id="firstName" class="form-input" placeholder="John" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Last Name</label>
+                <input type="text" id="lastName" class="form-input" placeholder="Doe" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input type="email" id="email" class="form-input" placeholder="john.doe@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="rollNo">Roll Number</label>
+              <input type="text" id="rollNo" class="form-input" placeholder="21I234" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="college">College</label>
+                <select id="college" class="form-select" required>
+                  <option value="">Select College</option>
+                  <option value="psg">PSG College of Technology</option>
+                  <option value="psgim">PSG Institute of Management</option>
+                  <option value="psgcas">PSG College of Arts & Science</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="department">Department</label>
+                <select id="department" class="form-select" required>
+                  <option value="">Select Department</option>
+                  <option value="cse">Computer Science & Engineering</option>
+                  <option value="it">Information Technology</option>
+                  <option value="ece">Electronics & Communication</option>
+                  <option value="eee">Electrical & Electronics</option>
+                  <option value="mech">Mechanical Engineering</option>
+                  <option value="civil">Civil Engineering</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="year">Year of Study</label>
+                <select id="year" class="form-select" required>
+                  <option value="">Select Year</option>
+                  <option value="1">1st Year</option>
+                  <option value="2">2nd Year</option>
+                  <option value="3">3rd Year</option>
+                  <option value="4">4th Year</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-input" placeholder="+91 9876543210" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="accommodation">Accommodation</label>
+              <select id="accommodation" class="form-select" required>
+                <option value="">Select Option</option>
+                <option value="yes">Yes, I need accommodation</option>
+                <option value="no">No, I don't need accommodation</option>
+              </select>
+            </div>
+
+            <div class="checkbox-group">
+              <input type="checkbox" id="terms" class="checkbox-input" required>
+              <label class="checkbox-label" for="terms">
+                I agree to the <a href="#" target="_blank">Terms & Conditions</a> and <a href="#" target="_blank">Privacy Policy</a>. I consent to receive event updates and communications from Srishti 2K25.
+              </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Register Now</button>
+          </form>
+
+          <div class="login-link">
+            Already have an account? <a href="#">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS to Create Particles -->
+  <script>
+    const container = document.getElementById('particles-container');
+    const particleCount = 100;
+
+    for (let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.top = Math.random() * 100 + 'vh';
+      particle.style.animationDuration = (5 + Math.random() * 10) + 's';
+      particle.style.opacity = Math.random();
+      container.appendChild(particle);
+    }
+
+    // Form submission handler
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData);
+      
+      // Simple validation
+      if (!data.firstName || !data.lastName || !data.email || !data.rollNo) {
+        alert('Please fill in all required fields');
+        return;
+      }
+      
+      // Simulate form submission
+      const submitBtn = document.querySelector('.submit-btn');
+      submitBtn.textContent = 'Registering...';
+      submitBtn.disabled = true;
+      
+      setTimeout(() => {
+        alert('Registration successful! Welcome to Srishti 2K25!');
+        submitBtn.textContent = 'Register Now';
+        submitBtn.disabled = false;
+        this.reset();
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
