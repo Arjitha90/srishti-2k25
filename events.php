@@ -278,7 +278,7 @@ if (!isset($_SESSION['email'])) {
                             </li>
                             <li class="nav-item d-flex align-items-center gap-2 ">
                                 <ion-icon name="home" class="menu-icon"></ion-icon>
-                                <a class="nav-link active" aria-current="page" href="./home.php">Home</a>
+                                <a class="nav-link active" aria-current="page" href="./home.html">Home</a>
                             </li>
                             <li class="nav-item d-flex align-items-center gap-2 ">
                                 <!-- <img src="assets/icons/calendar.svg" alt=""> -->
@@ -302,7 +302,7 @@ if (!isset($_SESSION['email'])) {
 
                             <li class="nav-item d-flex align-items-center gap-2 ">
                                 <ion-icon name="mail" class="menu-icon"></ion-icon>
-                                <a class="nav-link" href="./home.php#contact">Contact</a>
+                                <a class="nav-link" href="./home.html#contact">Contact</a>
                             </li>
                         </ul>
                     </div>

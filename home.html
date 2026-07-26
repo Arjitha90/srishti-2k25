@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YBDL7HG7JM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-YBDL7HG7JM');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SRiSHTi 2K26 - Earth's Mightiest Tech Fest | IEEE SC 12951</title>
+    <link rel="icon" sizes="32x32" href="./assets/SRiSHTi-logo.png">
+
+    <!-- Google Fonts: Bangers, Anton, Orbitron, Rajdhani, Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Orbitron:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- GSAP Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- tsParticles Engine & Slim Bundle for Ember Particles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-engine@2.12.0/tsparticles.engine.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="./landing.css">
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if (menu) {
+                menu.classList.toggle('open');
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Header Navigation (Perfectly Center-Aligned & Balanced) -->
+    <header class="header" id="home" style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="brand desktop-only">
+            <a href="https://www.psgtech.edu/" target="_blank" rel="noopener"><img class="logo" src="./assets/psg_logo.png" alt="PSG Tech Logo" /></a>
+            <a href="https://www.ieee.org/" target="_blank" rel="noopener"><img class="logo" src="./assets/ieee_logo.png" alt="IEEE Logo" /></a>
+            <a href="https://www.psgtech.edu/dept/ece/ieee/" target="_blank" rel="noopener"><img class="logo" src="./assets/ieee_logo_sc.png" alt="IEEE Student Chapter" /></a>
+        </div>
+
+        <ul class="nav-links desktop-only" style="display: flex; justify-content: center; align-items: center; gap: 1.8rem; margin: 0; padding: 0;">
+            <li><a href="#home">Home</a></li>
+            <li><a href="events.php">Events</a></li>
+            <li><a href="workshop.php#workshop">Workshops</a></li>
+            <li><a href="workshop.php#paperpresentation">Paper Presentation</a></li>
+            <li><a href="workshop.php#flagship">Flagship</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="https://3d-test-sepia.vercel.app/" target="_blank" rel="noopener">Campus Map</a></li>
+        </ul>
+
+        <div class="right-controls" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+            <a href="signup.php" class="cta-btn desktop-only pulsing-hero-btn">Register / Profile</a>
+            <button class="hamburger mobile-only" onclick="toggleMenu()" aria-label="Toggle Navigation Menu">SYSTEM MENU ☰</button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="brand brand-mobile">
+                <img class="logo" src="./assets/psg_logo.png" alt="PSG Logo" />
+                <img class="logo" src="./assets/ieee_logo.png" alt="IEEE Logo" />
+                <img class="logo" src="./assets/ieee_logo_sc.png" alt="IEEE SC" />
+            </div>
+            <ul class="nav-links-mobile">
+                <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+                <li><a href="events.php#tech-events" onclick="toggleMenu()">Events</a></li>
+                <li><a href="workshop.php#workshop" onclick="toggleMenu()">Workshops</a></li>
+                <li><a href="workshop.php#paperpresentation" onclick="toggleMenu()">Paper Presentation</a></li>
+                <li><a href="workshop.php#flagship" onclick="toggleMenu()">Flagship</a></li>
+                <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+                <li><a href="https://3d-test-sepia.vercel.app/" onclick="toggleMenu()">Campus Map</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CINEMATIC AVENGERS MOVIE HERO POSTER SECTION -->
+    <section class="hero-section welcome-section main-content">
+        <!-- Canvas Background Layers (Full Width) -->
+        <canvas id="hexCanvas"></canvas>
+        <canvas id="heroParticles"></canvas>
+
+        <div class="hero-container">
+            <!-- Centered Superhero Hero Column -->
+            <div class="hero-left" data-aos="zoom-in" data-aos-duration="1000">
+                <div class="hero-tag">
+                    <span>⚡ IEEE SC 12951 // EARTH'S MIGHTIEST TECH FEST</span>
+                </div>
+
+                <div class="logo-burst-container">
+                    <div class="radial-glow-burst"></div>
+                    <img id="mainlogo" src="./assets/sristi.png" alt="SRiSHTi 2K26 Hero Emblem" />
+                </div>
+
+                <p class="ieee_offl">
+                    IEEE STUDENTS CHAPTER <span>12951</span>
+                </p>
+
+                <div class="hero-actions">
+                    <div class="date-badge date-card">
+                        <span>OCTOBER 11 & 12</span>
+                    </div>
+                    <a href="signup.php" class="assemble-btn pulsing-hero-btn">
+                        <span>⚡ ASSEMBLE NOW ❯</span>
+                    </a>
+                </div>
+
+                <!-- Stark Tactical Countdown Console -->
+                <div class="timr">
+                    <h1>TACTICAL COUNTDOWN</h1>
+                    <div class="timer-container" id="timer">
+                        <div class="time-unit" data-unit="days">
+                            <div class="time-card">
+                                <span class="time-number" id="days">00</span>
+                            </div>
+                            <div class="time-label">DAYS</div>
+                        </div>
+
+                        <div class="separator">:</div>
+
+                        <div class="time-unit" data-unit="hours">
+                            <div class="time-card">
+                                <span class="time-number" id="hours">00</span>
+                            </div>
+                            <div class="time-label">HOURS</div>
+                        </div>
+
+                        <div class="separator">:</div>
+
+                        <div class="time-unit" data-unit="minutes">
+                            <div class="time-card">
+                                <span class="time-number" id="minutes">00</span>
+                            </div>
+                            <div class="time-label">MINS</div>
+                        </div>
+
+                        <div class="separator">:</div>
+
+                        <div class="time-unit" data-unit="seconds">
+                            <div class="time-card">
+                                <span class="time-number" id="seconds">00</span>
+                            </div>
+                            <div class="time-label">SECS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cracked Impact Ground SVG Overlay -->
+        <svg class="cracked-ground-svg" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 120L60 105L120 115L240 85L360 110L480 90L600 115L720 80L840 110L960 95L1080 115L1200 85L1320 105L1440 120V120H0V120Z" fill="#040711" />
+            <path d="M0 120L150 95L320 115L490 85L680 110L860 80L1040 110L1250 85L1440 120" stroke="#00f0ff" stroke-width="1.5" stroke-opacity="0.5" />
+            <path d="M120 120L280 90L450 115L620 85L800 105L980 85L1180 110L1350 95" stroke="#e61c24" stroke-width="1.5" stroke-opacity="0.5" />
+        </svg>
+    </section>
+
+    <!-- Angular Shield Divider -->
+    <div class="shield-divider"></div>
+
+    <!-- Grand Prize Pool Section (Arc Reactor Power Vault) -->
+    <section class="prize" id="prize" data-aos="zoom-in" data-aos-duration="900">
+        <p class="event-tag">[ AVENGERS INITIATIVE // PRIZE VAULT ]</p>
+        <h2 class="prize-title">GRAND PRIZE POOL</h2>
+        <p class="prize-amount" id="prizeAmount">₹ 0</p>
+    </section>
+
+    <!-- Angular Shield Divider Reverse -->
+    <div class="shield-divider-reverse"></div>
+
+    <!-- Workshops Section (Re-Designed Tactical Dossier Grid) -->
+    <section class="workscont" id="workshops">
+        <h2 class="titl" data-aos="fade-up">HANDS-ON WORKSHOPS</h2>
+
+        <div class="containr">
+            <div class="workshop-grid">
+
+                <!-- Workshop 1 -->
+                <a href="workshop.php" class="card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-img-wrapper">
+                        <div class="card-icon-badge">
+                            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <img src="assets/Workshop/AI_on_the_edge.jpg" alt="AI on the Edge" class="img" />
+                    </div>
+                    <div class="card-body">
+                        <p class="nm">AI ON THE EDGE</p>
+                        <span class="card-action-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+
+                <!-- Workshop 2 -->
+                <a href="workshop.php" class="card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-img-wrapper">
+                        <div class="card-icon-badge">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="18" y1="6" x2="18.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                <line x1="18" y1="18" x2="18.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <img src="assets/Workshop/IOT.jpg" alt="Internet of Things" class="img" />
+                    </div>
+                    <div class="card-body">
+                        <p class="nm">INTERNET OF THINGS (IoT)</p>
+                        <span class="card-action-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+
+                <!-- Workshop 3 -->
+                <a href="workshop.php" class="card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-img-wrapper">
+                        <div class="card-icon-badge">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                        </div>
+                        <img src="assets/Workshop/PLC&SCADA.jpeg" alt="PLC and SCADA" class="img" />
+                    </div>
+                    <div class="card-body">
+                        <p class="nm">PLC & SCADA FOR SMART SYSTEMS</p>
+                        <span class="card-action-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+
+                <!-- Workshop 4 -->
+                <a href="workshop.php" class="card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-img-wrapper">
+                        <div class="card-icon-badge">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <img src="assets/Workshop/Prompt_Engineering.jpeg" alt="Prompt Engineering" class="img" />
+                    </div>
+                    <div class="card-body">
+                        <p class="nm">PROMPT ENGINEERING: COMMAND AI</p>
+                        <span class="card-action-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+
+                <!-- Workshop 5 -->
+                <a href="workshop.php" class="card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="card-img-wrapper">
+                        <div class="card-icon-badge">
+                            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        </div>
+                        <img src="assets/Workshop/NanoVerse.jpeg" alt="NanoVerse" class="img" />
+                    </div>
+                    <div class="card-body">
+                        <p class="nm">NANOVERSE: ENGINEERING FUTURE</p>
+                        <span class="card-action-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+
+                <!-- Workshop 6 -->
+                <a href="workshop.php" class="card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="card-img-wrapper">
+                        <div class="card-icon-badge">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect></svg>
+                        </div>
+                        <img src="assets/Workshop/MATLAB_Xplore.jpeg" alt="MATLAB Xplore" class="img" />
+                    </div>
+                    <div class="card-body">
+                        <p class="nm">MATLAB XPLORE: LEARN & ACHIEVE</p>
+                        <span class="card-action-btn">ENROLL NOW ❯</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Angular Shield Divider -->
+    <div class="shield-divider"></div>
+
+    <!-- Explore Events 3D Carousel Section -->
+    <section class="carousel-section" id="events">
+        <h2 class="titl" data-aos="fade-up">EXPLORE EVENT ARENAS</h2>
+
+        <div class="carousel-container" data-aos="zoom-in" data-aos-duration="900">
+            <div class="carousel" id="carousel">
+
+                <div class="cardd quiz active" onclick="location.href='events.php#tech-events'">
+                    <div class="card-icon-badge">
+                        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400&h=300&fit=crop&crop=center" alt="Technical Events">
+                    <div class="card-content">
+                        <h2>TECHNICAL ARENA</h2>
+                        <p>High-stakes algorithmic & hardware challenges</p>
+                        <a href="events.php#tech-events">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+
+                <div class="cardd bot next" onclick="location.href='events.php#nontech-events'">
+                    <div class="card-icon-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop&crop=center" alt="Non-Technical Events">
+                    <div class="card-content">
+                        <h2>NON-TECHNICAL ARENA</h2>
+                        <p>Strategic puzzles, banter, and creative ops</p>
+                        <a href="events.php#nontech-events">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+
+                <div class="cardd coding hidden" onclick="location.href='events.php'">
+                    <div class="card-icon-badge">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </div>
+                    <img src="https://media.istockphoto.com/id/1316805164/photo/woman-play-3d-vr-game.webp?a=1&b=1&s=612x612&w=0&k=20&c=TLzAu-7ujfIqLBteUOkmVW9-JYY2TZgLDwk1bV0DQ24=" alt="Gaming Arena">
+                    <div class="card-content">
+                        <h2>GAMING ARENA</h2>
+                        <p>Esports showdowns & intense VR battlegrounds</p>
+                        <a href="events.php">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+
+                <div class="cardd design hidden" onclick="location.href='workshop.php'">
+                    <div class="card-icon-badge">
+                        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2" ry="2"></rect></svg>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=400&h=300&fit=crop&crop=center" alt="Workshop Series">
+                    <div class="card-content">
+                        <h2>WORKSHOP LABS</h2>
+                        <p>Next-gen hands-on technology masterclasses</p>
+                        <a href="workshop.php">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+
+                <div class="cardd gaming hidden" onclick="location.href='workshop.php#flagship'">
+                    <div class="card-icon-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=300&fit=crop&crop=center" alt="Flagship Event">
+                    <div class="card-content">
+                        <h2>FLAGSHIP INITIATIVE</h2>
+                        <p>The supreme championship event of SRiSHTi 2K26</p>
+                        <a href="workshop.php#flagship">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+
+                <div class="cardd music hidden" onclick="location.href='workshop.php#paperpresentation'">
+                    <div class="card-icon-badge">
+                        <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <img src="assets/Workshop/ppr_pres.png" alt="Paper Presentation">
+                    <div class="card-content">
+                        <h2>PAPER PRESENTATION</h2>
+                        <p>Showcase pioneering research and tech breakthroughs</p>
+                        <a href="workshop.php#paperpresentation">ENTER ARENA ❯</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn desktop-only" id="prevBtn" aria-label="Previous Slide">‹</button>
+                <button class="nav-btn desktop-only" id="nextBtn" aria-label="Next Slide">›</button>
+                <p class="mobile-only" style="font-family: var(--font-hud); font-size:1rem; color:var(--arc-cyan);">Swipe ⮕</p>
+            </div>
+
+            <div class="dots" id="dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+                <span class="dot" data-slide="4"></span>
+                <span class="dot" data-slide="5"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Angular Shield Divider Reverse -->
+    <div class="shield-divider-reverse"></div>
+
+    <!-- IEEE Students Chapter Section (S.H.I.E.L.D. Classified Dossier) -->
+    <section class="ieee-about-section">
+        <div class="ieee-container" data-aos="fade-up" data-aos-duration="1000">
+            <div class="ieee-image-section">
+                <div class="ieee-image-wrapper">
+                    <img class="ieee-image" src="./assets/psg.webp" alt="PSG Tech - IEEE Student Chapter 12951">
+                </div>
+            </div>
+
+            <div class="ieee-content-section">
+                <p class="ieee-about-label">S.H.I.E.L.D. DOSSIER // CHAPTER 12951</p>
+                <h2 class="ieee-title">IEEE STUDENTS CHAPTER 12951</h2>
+                <p class="ieee-description" id="ieeeDescription">
+                    <span class="ieee-highlight">IEEE SC 12951</span> at PSG College of Technology was initiated in <span class="ieee-year">1977</span>. It was established to engage engineering visionaries in research and pioneer high-impact ideas. PSG Tech has consistently set benchmark standards in engineering excellence and is among the <span class="ieee-highlight">first premier institutions</span> in the nation to host an active IEEE Student Branch. The chapter actively organizes <span class="ieee-highlight">top-tier national technical symposiums</span> year after year, driving the largest technical community at PSG Tech.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsors Section (Centered Layout) -->
+    <section class="spnsr" data-aos="fade-up">
+        <div class="sponsers-section">
+            <h2 class="sponsers-head">ASSOCIATE SPONSORS</h2>
+            <div class="standard-sponsor-grid associate-grid">
+                <div class="standard-sponsor-card">
+                    <img src="./sponsors/1.jpeg" alt="Associate Sponsor 1" />
+                </div>
+            </div>
+
+            <h2 class="sponsers-head">WORKSHOP SPONSORS</h2>
+            <div class="sponser-slider">
+                <div class="logos gsap-marquee">
+                    <div class="logos-slide">
+                        <img src="./sponsors/2.jpeg" alt="Sponsor 2" />
+                        <img src="./sponsors/3.jpeg" alt="Sponsor 3" />
+                        <img src="./sponsors/4.jpeg" alt="Sponsor 4" />
+                        <img src="./sponsors/6.jpeg" alt="Sponsor 6" />
+                        <img src="./sponsors/7.jpeg" alt="Sponsor 7" />
+                        <img src="./sponsors/8.jpeg" alt="Sponsor 8" />
+                        <img src="./sponsors/9.jpeg" alt="Sponsor 9" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Canvas Background -->
+    <canvas id="bg"></canvas>
+
+    <!-- FAQ & Squad Command Contact Section -->
+    <div class="content">
+        <section id="faq" data-aos="fade-up" data-aos-duration="900">
+            <h2>FREQUENTLY ASKED QUESTIONS</h2>
+            <div class="faq-container">
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Do I need prior technical knowledge for events and workshops?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">Not at all. Bring your enthusiasm and drive — all foundational skills and guidance will be provided!</div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Can we form inter-college teams with students from other institutions?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">Yes, absolutely! Teams can consist of members across different engineering colleges and departments.</div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>What rewards, cash prizes, and certificates are awarded?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">Top contenders win cash rewards from our massive ₹1,00,000+ Prize Pool, alongside official IEEE certifications.</div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>What are the general registration fees?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">General registration is ₹200 for PSG Tech students and ₹250 for external college delegates.</div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Do workshops require a separate registration pass?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">Yes. Each workshop has dedicated enrollment, and you can register directly without general entry tickets.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Squad Directory Contact Section -->
+        <section id="contact" data-aos="fade-up" data-aos-duration="900" style="margin-top: 4rem;">
+            <h2>SQUAD DIRECTORY // COMMAND CONTACTS</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <p><strong>Arya T - 22D206</strong><br>
+                        <a href="tel:9080242324">+91 90802 42324</a>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <p><strong>Dileep Kumar E - 23E902</strong><br>
+                        <a href="tel:8838602832">+91 88386 02832</a>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <p><strong>Tejaswini K - 22D248</strong><br>
+                        <a href="tel:7676690680">+91 76766 90680</a>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <p><strong>P Sadhikaa Sree - 22R228</strong><br>
+                        <a href="tel:9384055070">+91 93840 55070</a>
+                    </p>
+                </div>
+
+                <div class="contact-card">
+                    <p><strong>Manoj kumar R - 22R620</strong><br>
+                        <a href="tel:8754021741">+91 87540 21741</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-map">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7771.192506841461!2d77.00024787500976!3d11.024254389139978!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8582f1435fa59%3A0x137d95bfd8909293!2sPSG%20College%20Of%20Technology!5e1!3m2!1sen!2sin!4v1751117995355!5m2!1sen!2sin"
+                width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade" title="PSG College of Technology Map"></iframe>
+        </div>
+
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#workshops">Workshops</a>
+                <a href="#events">Events</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p class="footer-text">&copy; IEEE SC 12951 | PSG College of Technology. Earth's Mightiest Tech Fest SRiSHTi 2K26.</p>
+        </div>
+    </footer>
+
+    <!-- AOS Script Initialization -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            AOS.init({
+                duration: 800,
+                once: false,
+                mirror: true,
+                offset: 100
+            });
+        });
+    </script>
+
+    <!-- Animated Hexagonal Tactical Grid Canvas Script (#hexCanvas) -->
+    <script>
+        const hexCanvas = document.getElementById('hexCanvas');
+        if (hexCanvas) {
+            const hctx = hexCanvas.getContext('2d');
+            let hw, hh, hexAngle = 0;
+
+            function resizeHex() {
+                hw = hexCanvas.width = hexCanvas.offsetWidth || window.innerWidth;
+                hh = hexCanvas.height = hexCanvas.offsetHeight || window.innerHeight;
+            }
+            window.addEventListener('resize', resizeHex);
+            resizeHex();
+
+            function drawHexGrid() {
+                hctx.clearRect(0, 0, hw, hh);
+                hctx.save();
+                hctx.translate(hw / 2, hh / 2);
+                hctx.rotate(hexAngle);
+
+                const hexRadius = 35;
+                const hexHeight = Math.sqrt(3) * hexRadius;
+                const cols = Math.ceil(hw / (hexRadius * 1.5)) + 4;
+                const rows = Math.ceil(hh / hexHeight) + 4;
+
+                hctx.strokeStyle = 'rgba(0, 240, 255, 0.12)';
+                hctx.lineWidth = 1;
+
+                for (let r = -rows; r < rows; r++) {
+                    for (let c = -cols; c < cols; c++) {
+                        const x = c * hexRadius * 1.5;
+                        const y = r * hexHeight + (c % 2 !== 0 ? hexHeight / 2 : 0);
+
+                        hctx.beginPath();
+                        for (let i = 0; i < 6; i++) {
+                            const angle = (Math.PI / 3) * i;
+                            const hx = x + hexRadius * Math.cos(angle);
+                            const hy = y + hexRadius * Math.sin(angle);
+                            if (i === 0) hctx.moveTo(hx, hy);
+                            else hctx.lineTo(hx, hy);
+                        }
+                        hctx.closePath();
+                        hctx.stroke();
+                    }
+                }
+
+                hctx.restore();
+                hexAngle += 0.0003; // Slow tactical grid rotation
+                requestAnimationFrame(drawHexGrid);
+            }
+            drawHexGrid();
+        }
+    </script>
+
+    <!-- Native Canvas & tsParticles Setup for Hero Particles (#heroParticles) -->
+    <script>
+        const heroParticleCanvas = document.getElementById('heroParticles');
+        if (heroParticleCanvas && heroParticleCanvas.tagName === 'CANVAS') {
+            const pctx = heroParticleCanvas.getContext('2d');
+            let pw, ph, embers = [];
+
+            function resizeHeroParticles() {
+                pw = heroParticleCanvas.width = heroParticleCanvas.offsetWidth || window.innerWidth;
+                ph = heroParticleCanvas.height = heroParticleCanvas.offsetHeight || window.innerHeight;
+            }
+            window.addEventListener('resize', resizeHeroParticles);
+            resizeHeroParticles();
+
+            const colors = ["#ff3300", "#ff6600", "#ffb700", "#00f0ff"];
+            for (let i = 0; i < 55; i++) {
+                embers.push({
+                    x: Math.random() * pw,
+                    y: Math.random() * ph,
+                    size: Math.random() * 2.8 + 1,
+                    speedY: Math.random() * 1.6 + 0.5,
+                    speedX: (Math.random() - 0.5) * 0.8,
+                    opacity: Math.random() * 0.7 + 0.3,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+
+            function animateEmbers() {
+                pctx.clearRect(0, 0, pw, ph);
+                embers.forEach(p => {
+                    pctx.globalAlpha = p.opacity;
+                    pctx.fillStyle = p.color;
+                    pctx.beginPath();
+                    pctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    pctx.fill();
+
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y < 0) {
+                        p.y = ph + 10;
+                        p.x = Math.random() * pw;
+                    }
+                });
+                requestAnimationFrame(animateEmbers);
+            }
+            animateEmbers();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof tsParticles !== 'undefined') {
+                tsParticles.load("heroParticles", {
+                    fpsLimit: 60,
+                    particles: {
+                        number: { value: 50, density: { enable: true, area: 800 } },
+                        color: { value: ["#ff3300", "#ff6600", "#ffb700", "#00f0ff"] },
+                        shape: { type: "circle" },
+                        opacity: { value: { min: 0.3, max: 0.8 } },
+                        size: { value: { min: 1.5, max: 3.5 } },
+                        move: { enable: true, speed: 1.8, direction: "top", random: true }
+                    },
+                    detectRetina: true
+                });
+            }
+        });
+    </script>
+
+    <!-- Global Floating Background Particle Canvas (#bg) -->
+    <script>
+        const bgCanvas = document.getElementById("bg");
+        if (bgCanvas) {
+            const bctx = bgCanvas.getContext("2d");
+            let bw, bh, bgParticles = [];
+
+            function resizeBg() {
+                bw = bgCanvas.width = window.innerWidth;
+                bh = bgCanvas.height = window.innerHeight;
+            }
+            window.addEventListener("resize", resizeBg);
+            resizeBg();
+
+            for (let i = 0; i < 40; i++) {
+                bgParticles.push({
+                    x: Math.random() * bw,
+                    y: Math.random() * bh,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    size: Math.random() * 1.5 + 0.5,
+                    opacity: Math.random() * 0.4 + 0.2
+                });
+            }
+
+            function animateBg() {
+                bctx.clearRect(0, 0, bw, bh);
+                bctx.strokeStyle = "rgba(0, 240, 255, 0.15)";
+                bctx.lineWidth = 0.5;
+
+                for (let i = 0; i < bgParticles.length; i++) {
+                    for (let j = i + 1; j < bgParticles.length; j++) {
+                        const dx = bgParticles[i].x - bgParticles[j].x;
+                        const dy = bgParticles[i].y - bgParticles[j].y;
+                        const distSq = dx * dx + dy * dy;
+                        if (distSq < 10000) {
+                            bctx.globalAlpha = (10000 - distSq) / 10000 * 0.2;
+                            bctx.beginPath();
+                            bctx.moveTo(bgParticles[i].x, bgParticles[i].y);
+                            bctx.lineTo(bgParticles[j].x, bgParticles[j].y);
+                            bctx.stroke();
+                        }
+                    }
+                }
+
+                bgParticles.forEach(p => {
+                    bctx.globalAlpha = p.opacity;
+                    bctx.fillStyle = 'rgba(0, 240, 255, 0.7)';
+                    bctx.beginPath();
+                    bctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    bctx.fill();
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > bw) p.vx *= -1;
+                    if (p.y < 0 || p.y > bh) p.vy *= -1;
+                });
+
+                requestAnimationFrame(animateBg);
+            }
+            animateBg();
+        }
+    </script>
+
+    <!-- GSAP Avengers Timelines & Interactions -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.to(".pulsing-hero-btn", {
+                scale: 1.05,
+                boxShadow: "0 0 25px rgba(230, 28, 36, 0.9), 0 0 15px rgba(255, 183, 0, 0.8)",
+                duration: 1.2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            const heroTl = gsap.timeline();
+            gsap.set("#mainlogo", { scale: 0.2, opacity: 0, rotationX: 90 });
+            gsap.set(".ieee_offl", { y: 30, opacity: 0 });
+            gsap.set(".hero-tag", { opacity: 0, y: -20 });
+            gsap.set(".date-badge, .date-card", { opacity: 0, scale: 0.8 });
+            gsap.set(".nav-links li", { y: -30, opacity: 0 });
+
+            heroTl.to("#mainlogo", {
+                duration: 1.4,
+                scale: 1,
+                opacity: 1,
+                rotationX: 0,
+                ease: "elastic.out(1, 0.4)"
+            })
+            .to(".hero-tag", {
+                duration: 0.6,
+                y: 0,
+                opacity: 1,
+                ease: "power2.out"
+            }, "-=0.8")
+            .to(".ieee_offl", {
+                duration: 0.8,
+                y: 0,
+                opacity: 1,
+                ease: "power2.out"
+            }, "-=0.6")
+            .to(".date-badge, .date-card", {
+                duration: 0.6,
+                scale: 1,
+                opacity: 1,
+                ease: "back.out(1.7)"
+            }, "-=0.4")
+            .to(".nav-links li", {
+                duration: 0.5,
+                y: 0,
+                opacity: 1,
+                stagger: 0.08,
+                ease: "power2.out"
+            }, "-=0.5");
+
+            gsap.to("#mainlogo", {
+                y: -12,
+                duration: 2.5,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+        });
+
+        function toggleFAQ(el) {
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== el) item.classList.remove('active');
+            });
+            el.classList.toggle('active');
+        }
+
+        function updateCountdown() {
+            const targetDate = new Date("October 11, 2025 09:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                const timerEl = document.getElementById("timer");
+                if (timerEl) {
+                    timerEl.innerHTML = '<div style="font-family:var(--font-hud); color:var(--vibranium-gold); font-size:1.2rem;">🎉 SRiSHTi HAS ASSEMBLED! 🎉</div>';
+                }
+                return;
+            }
+
+            const second = 1000;
+            const minute = second * 60;
+            const hour = minute * 60;
+            const day = hour * 24;
+
+            const days = Math.floor(diff / day);
+            const hours = Math.floor((diff % day) / hour);
+            const minutes = Math.floor((diff % hour) / minute);
+            const seconds = Math.floor((diff % minute) / second);
+
+            const daysEl = document.getElementById("days");
+            const hoursEl = document.getElementById("hours");
+            const minutesEl = document.getElementById("minutes");
+            const secondsEl = document.getElementById("seconds");
+
+            if (daysEl) daysEl.textContent = String(days).padStart(2, "0");
+            if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+            if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+            if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        function formatIndianNumber(num) {
+            const numStr = num.toString();
+            const lastThree = numStr.substring(numStr.length - 3);
+            const otherNumbers = numStr.substring(0, numStr.length - 3);
+            if (otherNumbers !== '') {
+                return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + lastThree;
+            }
+            return lastThree;
+        }
+
+        let prizeTriggered = false;
+        ScrollTrigger.create({
+            trigger: '#prize',
+            start: 'top 80%',
+            onEnter: () => {
+                if (!prizeTriggered) {
+                    prizeTriggered = true;
+                    gsap.to({ value: 0 }, {
+                        value: 100000,
+                        duration: 2.5,
+                        ease: 'power2.out',
+                        onUpdate: function () {
+                            const val = Math.floor(this.targets()[0].value);
+                            const formatted = formatIndianNumber(val);
+                            const el = document.getElementById('prizeAmount');
+                            if (el) el.textContent = `₹ ${formatted}${val === 100000 ? '+' : ''}`;
+                        }
+                    });
+                }
+            }
+        });
+
+        // Explore Events 3D Carousel Setup
+        let currentSlide = 0;
+        const carouselCards = document.querySelectorAll('.cardd');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = carouselCards.length;
+
+        // Wrap cardd contents for hover animations without overriding 3D transforms
+        carouselCards.forEach(card => {
+            const inner = document.createElement('div');
+            inner.className = 'cardd-inner';
+            while (card.firstChild) {
+                inner.appendChild(card.firstChild);
+            }
+            card.appendChild(inner);
+        });
+
+        // GSAP ScrollTrigger Entrance Animation for Cards
+        gsap.utils.toArray('.cardd').forEach((card, i) => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: '.carousel-section',
+                    start: 'top 80%'
+                },
+                x: i % 2 === 0 ? -200 : 200,
+                rotation: i % 2 === 0 ? -15 : 15,
+                opacity: 0,
+                duration: 1.5,
+                ease: 'elastic.out(1, 0.5)',
+                delay: i * 0.1
+            });
+        });
+
+        function updateCarousel() {
+            carouselCards.forEach((card, index) => {
+                card.classList.remove('active', 'prev', 'next', 'hidden');
+
+                if (index === currentSlide) {
+                    card.classList.add('active');
+                } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+                    card.classList.add('prev');
+                } else if (index === (currentSlide + 1) % totalSlides) {
+                    card.classList.add('next');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+        if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                updateCarousel();
+            });
+        });
+
+        let autoPlayInterval = setInterval(nextSlide, 4000);
+        const carouselContainer = document.querySelector('.carousel-container');
+        if (carouselContainer) {
+            carouselContainer.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+            carouselContainer.addEventListener('mouseleave', () => autoPlayInterval = setInterval(nextSlide, 4000));
+        }
+
+        // Sponsor Continuous Marquee (Centered)
+        window.addEventListener('load', () => {
+            const marquee = document.querySelector('.gsap-marquee');
+            if (marquee) {
+                const content = marquee.innerHTML;
+                marquee.innerHTML = content + content;
+                gsap.to(marquee, {
+                    x: '-50%',
+                    duration: 20,
+                    ease: 'none',
+                    repeat: -1
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

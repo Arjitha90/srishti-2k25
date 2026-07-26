@@ -29,7 +29,7 @@ if (isset($_GET['data'])) {
 
     if ($id == 0) {
         echo '<h2>contact support</h2>';
-        echo '<a href="home.php#contact"> CONTACT </a>';
+        echo '<a href="home.html#contact"> CONTACT </a>';
     } else {
         if ($status == 1) {
             // NOTE: Using prepared statements here is highly recommended to prevent SQL injection
@@ -133,7 +133,7 @@ if (isset($_GET['data'])) {
 
 
             } else {
-                header("location:./home.php ");
+                header("location:./home.html ");
                 exit();
             }
         } else {
@@ -184,10 +184,10 @@ if (isset($_GET['data'])) {
                         <strong>Thank You!</strong> 
                         We are excited to have you with us at SRiSHTi 2k25! A confirmation email has been sent to you.
                     </p>
-                    <a href="home.php" class="btn">Back to Home</a>
+                    <a href="home.html" class="btn">Back to Home</a>
                     <a href="events.php" class="btn">Back to Events</a>
                     <div class="footer-text">
-                        Having trouble? <a href="home.php#contact">Contact Support</a>
+                        Having trouble? <a href="home.html#contact">Contact Support</a>
                     </div>
                 </div>
             <?php else: ?>
@@ -202,9 +202,9 @@ if (isset($_GET['data'])) {
                         <li>Clear your browser's cache and try again.</li>
                         <li>Ensure your payment details are correct.</li>
                     </ul>
-                    <a href="home.php" class="btn">Try Again</a>
+                    <a href="home.html" class="btn">Try Again</a>
                     <div class="footer-text">
-                        If the problem persists, <a href="home.php#contact">please contact us</a> for assistance.
+                        If the problem persists, <a href="home.html#contact">please contact us</a> for assistance.
                     </div>
                 </div>
             <?php endif; ?>
@@ -214,7 +214,7 @@ if (isset($_GET['data'])) {
         <?php
     }
 } else {
-    header("location:home.php ");
+    header("location:home.html ");
     exit();
 }
 ?>
